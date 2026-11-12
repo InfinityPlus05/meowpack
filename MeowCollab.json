@@ -1,0 +1,15 @@
+{
+    "id": "MeowCollab",
+    "name": "Meow Collab Pack",
+    "author": ["grub"],
+    "description": "KILL NOVA KILL NOVA KILL NOVA KILL NOVA KILL NOVA KILL NOVA KILL NOVA KILL NOVA KILL NOVA KILL NOVA KILL NOVA KILL NOVA KILL NOVA KILL NOVA KILL NOVA",
+    "prefix": "meow",
+    "main_file": "loader.lua",
+    "badge_colour": "E3B5FF",
+    "badge_text_colour": "FFFFFF",
+    "dependencies": [
+        "Steamodded (>=1.0.0~BETA-0827)",
+        "Retcon (>=1.0.0)"
+    ],
+    "version": "1.0.0"
+}

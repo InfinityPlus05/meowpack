@@ -1,0 +1,17 @@
+[manifest]
+version = "1.0.0"
+dump_lua = true
+priority = 0
+
+[[patches]]
+[patches.pattern]
+target = "card.lua"
+pattern = "self.extra_cost = 0 + G.GAME.inflation"
+position = "after"
+payload = """
+if G.GAME.modifiers.meow_trans_inflation and (self.ability.set == 'Joker' or self.ability.set == 'Tarot' or self.ability.set == 'Planet') then
+    self.extra_cost = self.extra_cost + 1
+end
+"""
+match_indent = true
+overwrite = false
