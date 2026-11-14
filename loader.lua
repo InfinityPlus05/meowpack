@@ -7,4 +7,11 @@ MeowCollab.optional_features = {
   retrigger_joker = true,
 }
 
+MeowCollab.base_rarities = {
+  "Common",
+  "Uncommon",
+  "Rare",
+  "Legendary"
+}
+
 if next(SMODS.find_mod("Retcon"))~=nil then Retcon.load("items/") end
