@@ -84,6 +84,12 @@ SMODS.Sound {
     sync = false
 }
 
+SMODS.Sound {
+    key = "loop",
+    path = "CASSETTE_SLOW DOWN SPEED UP_02.ogg",
+    sync = false
+}
+
 SMODS.Atlas {
     key = "PetAtlas",
     path = "Pet.png",
@@ -192,12 +198,44 @@ SMODS.Consumable {
     end
 }
 
+local function reset_meow_glitch_card()
+  G.GAME.current_round.meow_castle_card = { suit = 'Spades' }
+    local valid_castle_cards = {}
+    for _, playing_card in ipairs(G.playing_cards) do
+      if not SMODS.has_no_suit(playing_card) then
+        valid_castle_cards[#valid_castle_cards + 1] = playing_card
+      end
+    end
+    local castle_card = pseudorandom_element(valid_castle_cards,
+        'glitch' .. G.GAME.round_resets.ante)
+    if castle_card then
+      G.GAME.current_round.meow_castle_card.suit = castle_card.base.suit
+    end
+end
+
+local function reset_meow_torpedo_card()
+  G.GAME.current_round.meow_torpedo_card = { suit = 'Spades' }
+    local valid_torpedo_cards = {}
+    for _, playing_card in ipairs(G.playing_cards) do
+      if not SMODS.has_no_suit(playing_card) then
+        valid_torpedo_cards[#valid_torpedo_cards + 1] = playing_card
+      end
+    end
+    local torpedo_card = pseudorandom_element(valid_torpedo_cards,
+        'torpedo' .. G.GAME.round_resets.ante)
+    if torpedo_card then
+      G.GAME.current_round.meow_torpedo_card.suit = torpedo_card.base.suit
+    end
+end
+
 function SMODS.current_mod.reset_game_globals(run_start)
     if run_start then
         G.GAME.meow_holes = 0
     end
 
     reset_meow_goated_card()
+    reset_meow_glitch_card()
+    reset_meow_torpedo_card()
 end
 
 SMODS.current_mod.calculate = function (self, context)
@@ -206,4 +244,15 @@ SMODS.current_mod.calculate = function (self, context)
             numerator = context.numerator + (G.GAME.meow_holes or 0)
         }
     end
+end
+
+local init_game_object_ref = Game.init_game_object
+function Game.init_game_object(self)
+  local ret = init_game_object_ref(self)
+
+  ret.meow = {
+    last_sold_joker = nil
+  }
+
+  return ret
 end

@@ -1,9 +1,9 @@
 SMODS.Joker {
   key = "james",
   config = {
-      extra = {
-          hands = 1,
-      }
+    extra = {
+      hands = 1,
+    }
   },
   loc_txt = {
     name = "James",
