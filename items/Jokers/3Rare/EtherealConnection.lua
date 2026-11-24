@@ -18,7 +18,8 @@ SMODS.Joker{ --Ethereal Connection
     text = {
       '{C:attention}+#1#{} hand size for every {C:tarot}Tarot{} card',
       'held in consumable slots',
-      '{C:inactive}(Currently {C:attention}+#2# {C:inactive}hand size)'
+      '{C:inactive}(Currently {C:attention}+#2# {C:inactive}hand size)',
+	    "{s:0.8,C:681edc}\"Let the shenanigans... BEGIN!\""
     }
   },
   cost = 6,

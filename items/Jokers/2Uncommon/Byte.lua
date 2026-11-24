@@ -11,7 +11,9 @@ SMODS.Joker {
     text = {
       "{C:attention}Jokers{} without {C:dark_edition}editions{}",
       "each give {C:chips}+#1#{} Chips",
-      'and {C:mult}+#2#{} Mult'
+      'and {C:mult}+#2#{} Mult',
+	    "{s:0.8,C:4b692f}\"Autopilot mode activated.\"",
+	    "{s:0.8,C:4b692f}\"Please enjoy your time.\""
     }
   },
   pos = {

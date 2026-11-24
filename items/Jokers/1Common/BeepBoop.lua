@@ -6,7 +6,8 @@ SMODS.Joker {
       'Gives {C:mult}mult{} equal to the',
       '{C:green,E:1,S:1.1}Binary Number{} your hand makes',
       '{C:inactive}(Odds count as 1s, Evens count as 0s)',
-      '{C:inactive}(2A542 = 01100 = 12)'
+      '{C:inactive}(2A542 = 01100 = 12)',
+	    "{s:0.8,C:09e9e9}\"Jenna has entered read-write mode.\""
     },
   },
   config = { extra = {} },

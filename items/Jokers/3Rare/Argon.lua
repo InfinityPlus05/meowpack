@@ -23,7 +23,7 @@ SMODS.Tag {
     text = {
       "Shop has the",
       "last {C:attention}Joker{} sold",
-      "{C:inactive}(Currently {C:attention}#1#{C:inactive})"
+      "{C:inactive}(Currently {C:attention}#1#{C:inactive})",
     }
   },
   in_pool = function(self, args)
@@ -76,7 +76,8 @@ SMODS.Joker{
     text = {
       "Selling a {C:attention}Joker{}",
       "creates a {C:attention}#1#",
-      "and costs {C:red}-$#2#{}"
+      "and costs {C:red}-$#2#{}",
+	    "{s:0.8,C:868188}\"AWRUFF!\""
     }
   },
   calculate = function(self, card, context)

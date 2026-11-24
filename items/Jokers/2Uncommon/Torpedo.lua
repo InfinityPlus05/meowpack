@@ -8,6 +8,7 @@ SMODS.Joker {
       "in hand are {V:1}#3#{}",
       "{C:inactive}(Currently {X:mult,C:white} X#2# {C:inactive} Mult)",
       "{C:inactive,s:0.8}(Suit changes at end of round)",
+	    "{s:0.8,C:acde6a}\"A childhood memory is something to be organized.\""
     },
   },
   config = { extra = { gain = 0.15, xmult = 1 } },

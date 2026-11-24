@@ -10,7 +10,8 @@ SMODS.Joker{ --Hollo and Espa
     text = {
       'Creates a {C:tarot}Tarot{} card',
       'when a {C:spectral}Spectral{} card is used',
-      '{C:inactive}(Must have room)'
+      '{C:inactive}(Must have room)',
+	    "{s:0.8,C:681edc}\"-5 points for THAT play, lmao\""
     },
   },
   cost = 3,

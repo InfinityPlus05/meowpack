@@ -10,7 +10,8 @@ SMODS.Joker {
     text = {
       "Prevents Death",
       "On Death, {C:attention}-#1#{} Hand",
-      "Size permanently"
+      "Size permanently",
+	    "{s:0.8,C:fb9d9d}\"How can I help you, stardust?\""
     },
   },
   pos = {

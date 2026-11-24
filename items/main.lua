@@ -256,3 +256,74 @@ function Game.init_game_object(self)
 
   return ret
 end
+
+function MeowCollab.set_sell_value(card, amount)
+  if not card.set_cost then return end
+  card.ability.meow_forced_base_sell_cost = amount
+  card.ability.extra_value = 0
+  card:set_cost()
+end
+
+-- Returns a table that can be inserted into info_queue to show all suits of the provided type
+--- @param type string
+--- @return table
+function MeowCollab.suit_tooltip(type)
+  local suits = {}
+  for i, v in pairs(SMODS.Suits) do
+    if type == v.shade then suits[#suits + 1] = i end
+  end
+
+  local key = 'meow_' .. type .. '_suits'
+
+  -- If any modded suits were loaded, we need to dynamically
+  -- add them to the localization table
+  local visible_suits = {}
+  for _, suit in ipairs(suits) do
+    if not (
+      next(SMODS.find_mod("Bunco"))
+      and not (G.GAME and G.GAME.Exotic)
+      and (suit == "bunc_Fleurons" or suit == "bunc_Halberds")
+    ) then
+      visible_suits[#visible_suits + 1] = suit
+    end
+  end
+
+  local text = {}
+  local line = ""
+  local text_parsed = {}
+  local colours = {}
+
+  for visible_i, suit in ipairs(visible_suits) do
+    colours[#colours + 1] = G.C.SUITS[suit] or G.C.IMPORTANT
+
+    line = line .. "{V:" .. visible_i .. "}" .. localize(suit, 'suits_plural') .. "{}"
+
+    if visible_i < #visible_suits then
+      line = line .. ", "
+    end
+
+    if #line > 25 then
+      text[#text + 1] = line
+      line = ""
+    end
+  end
+
+  if #line > 0 then
+    text[#text + 1] = line
+  end
+
+  for _, v in ipairs(text) do
+    text_parsed[#text_parsed + 1] = loc_parse_string(v)
+  end
+
+  G.localization.descriptions.Other[key].text = text
+  G.localization.descriptions.Other[key].text_parsed = text_parsed
+
+  return {
+    set = 'Other',
+    key = key,
+    vars = {
+      colours = colours
+    }
+  }
+end

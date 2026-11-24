@@ -4,8 +4,9 @@ SMODS.Joker {
     name = "Constant",
     text = {
       "Sell this card to create",
-      "an {C:attention}Eternal {C:attention}Perishable",
-      "{S:1.1,C:purple,E:2}Legendary {C:attention}Joker{}"
+      "an {C:attention}Eternal",
+      "{S:1.1,C:purple,E:2}Legendary {C:attention}Joker{}",
+      "{C:inactive}(Must have room){}"
     }
   },
   config = { extra = {} },
@@ -25,7 +26,7 @@ SMODS.Joker {
       G.GAME.joker_buffer = G.GAME.joker_buffer + 1
       G.E_MANAGER:add_event(Event({
         func = function() 
-          SMODS.add_card{set = 'Joker', legendary = true, force_stickers = {"perishable", "eternal"} }
+          SMODS.add_card{set = 'Joker', legendary = true, force_stickers = {"eternal"} }
           G.GAME.joker_buffer = G.GAME.joker_buffer - 1
           return true
         end
