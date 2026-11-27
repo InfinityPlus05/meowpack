@@ -1,12 +1,12 @@
 SMODS.Joker {
-  key = "james",
+  key = "jamie",
   config = {
     extra = {
       hands = 1,
     }
   },
   loc_txt = {
-    name = "James",
+    name = "Jamie",
     text = {
       '{C:attention}Retrigger{} all Jokers',
       'When blind is selected,',

@@ -3,8 +3,8 @@ SMODS.Joker {
   loc_txt = {
     name = "Constant",
     text = {
-      "Sell this card to create",
-      "an {C:attention}Eternal",
+      "Sell this card to",
+      "create an {C:attention}Eternal",
       "{S:1.1,C:purple,E:2}Legendary {C:attention}Joker{}",
       "{C:inactive}(Must have room){}"
     }

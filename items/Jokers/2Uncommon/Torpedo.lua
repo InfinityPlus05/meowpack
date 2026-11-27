@@ -21,6 +21,7 @@ SMODS.Joker {
   atlas = "JennaJokers",
   pos = { x = 4, y = 1 },
   blueprint_compat = true,
+  perishable_compat = false,
   calculate = function (self, card, context)
     if context.before and not context.blueprint then
       local suit = (G.GAME.current_round.meow_torpedo_card or {}).suit or 'Spades'

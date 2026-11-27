@@ -54,7 +54,7 @@ SMODS.Joker {
               card:start_dissolve()
               SMODS.add_card({
                 set = 'Joker',
-                key = 'j_meow_james',
+                key = 'j_meow_jamie',
                 edition = card.edition,
               })
               return true

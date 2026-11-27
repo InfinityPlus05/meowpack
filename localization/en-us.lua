@@ -37,6 +37,7 @@ return {
 		},
         v_dictionary = {
             meow_hands_minus = "-#1# Hands",
+            meow_a_discards = "+#1# Discards",
         }
     }
 }

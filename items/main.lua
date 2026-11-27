@@ -228,6 +228,21 @@ local function reset_meow_torpedo_card()
     end
 end
 
+local function reset_meow_mouse_card()
+  G.GAME.current_round.meow_mouse_card = { suit = 'Spades' }
+    local valid_mouse_cards = {}
+    for _, playing_card in ipairs(G.playing_cards) do
+      if not SMODS.has_no_suit(playing_card) then
+        valid_mouse_cards[#valid_mouse_cards + 1] = playing_card
+      end
+    end
+    local mouse_card = pseudorandom_element(valid_mouse_cards,
+        'mouse' .. G.GAME.round_resets.ante)
+    if mouse_card then
+      G.GAME.current_round.meow_mouse_card.suit = mouse_card.base.suit
+    end
+end
+
 function SMODS.current_mod.reset_game_globals(run_start)
     if run_start then
         G.GAME.meow_holes = 0
@@ -236,6 +251,7 @@ function SMODS.current_mod.reset_game_globals(run_start)
     reset_meow_goated_card()
     reset_meow_glitch_card()
     reset_meow_torpedo_card()
+    reset_meow_mouse_card()
 end
 
 SMODS.current_mod.calculate = function (self, context)

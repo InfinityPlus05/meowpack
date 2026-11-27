@@ -12,16 +12,16 @@ SMODS.Joker {
       "{C:attention}Jokers{} without {C:dark_edition}editions{}",
       "each give {C:chips}+#1#{} Chips",
       'and {C:mult}+#2#{} Mult',
-	    "{s:0.8,C:4b692f}\"Autopilot mode activated.\"",
-	    "{s:0.8,C:4b692f}\"Please enjoy your time.\""
+	    "{s:0.8,C:4b692f}\"Autopilot mode activated.",
+	    "{s:0.8,C:4b692f}Please enjoy your time.\""
     }
   },
   pos = {
     x = 5,
     y = 1
   },
-  cost = 6,
-  rarity = 2,
+  cost = 5,
+  rarity = 1,
   blueprint_compat = true,
   eternal_compat = true,
   unlocked = true,
