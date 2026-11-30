@@ -198,8 +198,44 @@ SMODS.Consumable {
     end
 }
 
+SMODS.Atlas {
+    key = "JuneText",
+    path = "JuneText.png",
+	px = 10,
+	py = 10
+}
+
+function MeowCollab.emoji(card, x, y, small)
+    card.icon = Sprite(0, 0, small and 0.20 or 0.35, small and 0.20 or 0.35, G.ASSET_ATLAS["meow_JuneText"], { x = x or 0, y = y or 0 })
+    local element = {
+      n = G.UIT.C,
+      config = { align = "cm", padding = 0 },
+      nodes = {
+        { n = G.UIT.O, config = { object = card.icon } },
+      }
+    }
+    return element
+end
+
+local function reset_meow_june_card()
+  G.GAME.current_round.meow_june_card = { rank = 'Ace', suit = 'Spades', id = 13 }
+    local valid_castle_cards = {}
+    for _, playing_card in ipairs(G.playing_cards) do
+      if not SMODS.has_no_suit(playing_card) then
+        valid_castle_cards[#valid_castle_cards + 1] = playing_card
+      end
+    end
+    local castle_card = pseudorandom_element(valid_castle_cards,
+        'june' .. G.GAME.round_resets.ante)
+    if castle_card then
+      G.GAME.current_round.meow_june_card.suit = castle_card.base.suit
+      G.GAME.current_round.meow_june_card.rank = castle_card.base.value
+      G.GAME.current_round.meow_june_card.id = castle_card.base.id
+    end
+end
+
 local function reset_meow_glitch_card()
-  G.GAME.current_round.meow_castle_card = { suit = 'Spades' }
+  G.GAME.current_round.meow_glitch_card = { suit = 'Spades' }
     local valid_castle_cards = {}
     for _, playing_card in ipairs(G.playing_cards) do
       if not SMODS.has_no_suit(playing_card) then
@@ -209,7 +245,7 @@ local function reset_meow_glitch_card()
     local castle_card = pseudorandom_element(valid_castle_cards,
         'glitch' .. G.GAME.round_resets.ante)
     if castle_card then
-      G.GAME.current_round.meow_castle_card.suit = castle_card.base.suit
+      G.GAME.current_round.meow_glitch_card.suit = castle_card.base.suit
     end
 end
 
@@ -252,6 +288,7 @@ function SMODS.current_mod.reset_game_globals(run_start)
     reset_meow_glitch_card()
     reset_meow_torpedo_card()
     reset_meow_mouse_card()
+    reset_meow_june_card()
 end
 
 SMODS.current_mod.calculate = function (self, context)

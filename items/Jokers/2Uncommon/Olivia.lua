@@ -8,15 +8,15 @@ SMODS.Joker {
     }
   },
   loc_txt = {
-    name = "Olivia",
+    name = "Vi",
     text = {
       '{X:1f2b2d,C:white}X#1#{} Blind Size',
       'when {C:attention}Blind{} is selected',
       '-{X:1f2b2d,C:white}X#2#{} Blind Size',
       'when {C:attention}Boss Blind{} is defeated',
       '{C:inactive}(Minimum {X:1f2b2d,C:white}X#3#{C:inactive} Blind Size)',
-	    "{s:0.8,C:b20808}\"If you get the hard stuff out of the",
-      "{s:0.8,C:b20808}way, everything becomes much easier.\""
+	    "{s:0.8,C:b20808}\"|f y{element:1}{s:0.8,C:b20808}u get the hard stuff {element:2}{s:0.8,C:b20808}ut {element:3}{s:0.8,C:b20808}f the",
+      "{s:0.8,C:b20808}way, everyth|ng bec{element:4}{s:0.8,C:b20808}mes much eas|er.\""
     }
   },
   pos = {
@@ -31,7 +31,14 @@ SMODS.Joker {
   discovered = false,
   atlas = "JennaJokers",
   loc_vars = function(self, info_queue, card)
-    return {vars = {card.ability.extra.mult, -1 * card.ability.extra.mult_mod, card.ability.extra.min}}
+    local element = MeowCollab.emoji(self,14,2, true)
+    local element2 = MeowCollab.emoji(self,14,2, true)
+    local element3 = MeowCollab.emoji(self,14,2, true)
+    local element4 = MeowCollab.emoji(self,14,2, true)
+    return {
+      vars = {card.ability.extra.mult, -1 * card.ability.extra.mult_mod, card.ability.extra.min,
+      elements = {element, element2, element3, element4} }
+    }
   end,
   calculate = function(self, card, context)
     if context.setting_blind then

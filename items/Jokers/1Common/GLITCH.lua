@@ -33,16 +33,16 @@ SMODS.Joker {
   discovered = false,
   atlas = "JennaJokers",
   loc_vars = function(self, info_queue, card)
-        local suit = (G.GAME.current_round.meow_castle_card or {}).suit or 'Spades'
+        local suit = (G.GAME.current_round.meow_glitch_card or {}).suit or 'Spades'
         local fake1 = pseudorandom('GLITCH', card.ability.extra.minChips, card.ability.extra.maxChips)
         local fake2 = pseudorandom('GLITCH', card.ability.extra.minMult, card.ability.extra.maxMult)
         local fake3 = pseudorandom('GLITCH', card.ability.extra.minXMult * 100, card.ability.extra.maxXMult * 100) / 100
         local fake4 = pseudorandom('GLITCH', card.ability.extra.minDollars, card.ability.extra.maxDollars)
-        return {vars = {localize(suit, 'suits_plural'):upper(), fake1, fake2, fake3, fake4, colours = { G.C.SUITS[(G.GAME.current_round.meow_castle_card or {}).suit or 'Spades'] }}}
+        return {vars = {localize(suit, 'suits_plural'):upper(), fake1, fake2, fake3, fake4, colours = { G.C.SUITS[(G.GAME.current_round.meow_glitch_card or {}).suit or 'Spades'] }}}
     end,
 	calculate = function(self, card, context)
     if context.individual and context.cardarea == G.play and
-      context.other_card:is_suit((G.GAME.current_round.meow_castle_card or {}).suit or 'Spades') then
+      context.other_card:is_suit((G.GAME.current_round.meow_glitch_card or {}).suit or 'Spades') then
       local choice = pseudorandom('GLITCH!!!!!!!!!!', 1, 4)
       if choice <= 1 then
         return {

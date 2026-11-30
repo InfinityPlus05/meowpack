@@ -1,7 +1,7 @@
 {
     "id": "MeowCollab",
     "name": "Meow Collab Pack",
-    "author": ["grub"],
+    "author": ["grub, Nova, ThermoDyn, InfinityPlus05"],
     "description": "KILL NOVA KILL NOVA KILL NOVA KILL NOVA KILL NOVA KILL NOVA KILL NOVA KILL NOVA KILL NOVA KILL NOVA KILL NOVA KILL NOVA KILL NOVA KILL NOVA KILL NOVA",
     "prefix": "meow",
     "main_file": "loader.lua",
