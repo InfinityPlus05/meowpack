@@ -1,7 +1,7 @@
 SMODS.ConsumableType {
     key = "Orb",
     default = "c_meow_myorb1",
-    collection_rows = {2, 4, 7},
+    collection_rows = {5, 5, 5},
     primary_colour = HEX("5F806D"),
     secondary_colour = HEX("5F806D"),
     loc_txt = {

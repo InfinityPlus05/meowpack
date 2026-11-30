@@ -4,7 +4,8 @@ SMODS.Joker {
     extra = {
       xmult = 1.25,
 			xmult_increase = 0.25,
-			total_increase = 0
+			total_increase = 0,
+      max = 3
     }
   },
   loc_txt = {
@@ -14,6 +15,7 @@ SMODS.Joker {
       'scored, increases by {X:mult,C:white}X#2#{} for',
       'every card held in hand',
       '{C:inactive}(Currently {X:mult,C:white}X#3#{C:inactive} Mult)',
+      '{C:inactive}(Maxes at {X:mult,C:white}X#4#{C:inactive} Mult)',
 	    "{s:0.8,C:d9a2ff}\"Let me help you! With Miss Bun!\"",
     }
   },
@@ -30,7 +32,8 @@ SMODS.Joker {
   discovered = false,
   atlas = "JennaJokers",
   loc_vars = function(self, info_queue, card)
-    return {vars = {card.ability.extra.xmult, card.ability.extra.xmult_increase, 1.25 + card.ability.extra.total_increase}}
+    return {vars = {card.ability.extra.xmult, card.ability.extra.xmult_increase, 
+    math.min(card.ability.extra.xmult + (card.ability.extra.total_increase or 0), card.ability.extra.max), card.ability.extra.max}}
   end,
   update = function(self, card, dt)
     if not card.area or card.area ~= G.jokers then
@@ -57,7 +60,7 @@ SMODS.Joker {
   calculate = function(self, card, context)
     if context.individual and context.cardarea == G.play and context.other_card and context.other_card:get_id() == 2 then
       return {
-        xmult = card.ability.extra.xmult + (card.ability.extra.total_increase or 0)
+        xmult = math.min(card.ability.extra.xmult + (card.ability.extra.total_increase or 0), card.ability.extra.max)
       }
     end
   end

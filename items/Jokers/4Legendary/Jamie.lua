@@ -21,7 +21,7 @@ SMODS.Joker {
   soul_pos = { x = 0, y = 3 },
   cost = 20,
   rarity = 4,
-  blueprint_compat = true,
+  blueprint_compat = false,
   eternal_compat = true,
   unlocked = true,
   discovered = false,
@@ -29,8 +29,11 @@ SMODS.Joker {
   loc_vars = function(self, info_queue, card)
     return {vars = {card.ability.extra.hands}}
   end,
+  in_pool = function (self, args)
+    return false
+  end,
   calculate = function(self, card, context)
-    if context.setting_blind then
+    if context.setting_blind and not context.blueprint then
       G.E_MANAGER:add_event(Event({
         func = function()
           if G.GAME.current_round.hands_left > 1 then
@@ -43,7 +46,7 @@ SMODS.Joker {
         end
       }))
     end
-    if context.retrigger_joker_check then
+    if context.retrigger_joker_check and not context.blueprint then
       return {
         repetitions = 1
       }

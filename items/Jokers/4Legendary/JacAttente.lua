@@ -31,6 +31,9 @@ SMODS.Joker {
   loc_vars = function(self, info_queue, card)
     return {vars = {card.ability.extra.multiplier, card.ability.extra.rounds}}
   end,
+  in_pool = function (self, args)
+    return not next(SMODS.find_card("j_meow_jamie"))
+  end,
   calculate = function(self, card, context)
     if context.setting_blind and not context.blueprint then
       local my_pos = nil

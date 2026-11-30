@@ -12,7 +12,7 @@ SMODS.Joker {
   config = { extra = {} },
   loc_vars = function (self, info_queue, card)
 		info_queue[#info_queue + 1] = {key = 'eternal', set = 'Other'}
-		info_queue[#info_queue + 1] = {key = 'meow_perishable', set = 'Other', vars = { G.GAME.perishable_rounds }}
+		--info_queue[#info_queue + 1] = {key = 'meow_perishable', set = 'Other', vars = { G.GAME.perishable_rounds }}
     return { vars = {} }
   end,
   rarity = 3,

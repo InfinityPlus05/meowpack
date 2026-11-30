@@ -24,6 +24,12 @@ SMODS.Sticker {
             }
         }
     end,
+    should_apply = function(self, card, center, area, bypass_roll)
+		if area == G.shop_jokers then
+			return SMODS.Sticker.should_apply(self, card, center, area, bypass_roll)
+		end
+		return false
+	end,
     badge_colour = HEX("a30262"),
     atlas = "MeowCollabStickers",
     pos = { x = 1, y = 1 },
