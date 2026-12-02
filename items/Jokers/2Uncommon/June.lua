@@ -73,8 +73,8 @@ SMODS.Joker {
       },
     }
   end,
-  rarity = 1,
-  cost = 6,
+  rarity = 2,
+  cost = 9,
   atlas = "JennaJokers",
   pos = { x = 9, y = 2 },
   blueprint_compat = false,
